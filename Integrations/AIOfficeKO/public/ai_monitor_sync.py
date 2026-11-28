@@ -450,12 +450,16 @@ def main():
     parser.add_argument("--codex-runtime", help="사용 중인 로컬 Codex App Server 주소")
     parser.add_argument("--include-task-titles", action="store_true", help="사용자가 지정한 Codex 제목도 대시보드에 저장")
     parser.add_argument("--watch", action="store_true", help="5분 간격으로 반복 갱신")
-    parser.add_argument("--out", type=Path, default=Path("AI_USAGE.json"))
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--out", type=Path, default=Path("AI_USAGE.json"))
+    output.add_argument("--no-local-file", action="store_true", help="사용량을 대시보드에만 전송하고 파일로 저장하지 않음")
     args = parser.parse_args()
     token = ""
     try:
         if args.muse_slot and args.muse_profile:
             raise ValueError("--muse-slot과 --muse-profile 중 한 가지 방식을 선택해주세요.")
+        if args.no_local_file and not args.pair:
+            raise ValueError("--no-local-file에는 --pair 연결 파일이 필요합니다.")
         if args.codex_runtime and not args.pair:
             raise ValueError("Codex 업무 연동에는 --pair 연결 파일도 필요합니다.")
         profiles = profile_options(args.muse_profile, args.wsl)
@@ -487,7 +491,7 @@ def main():
                 if pairing and (snapshot is not None or active is not None):
                     push_pairing(pairing, snapshot, active)
                     success = True
-                if snapshot is not None:
+                if snapshot is not None and not args.no_local_file:
                     write_snapshot(args.out, snapshot)
                     print(f"갱신 완료: {args.out.name}", flush=True)
                     success = True

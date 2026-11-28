@@ -4,6 +4,10 @@
 
 GPT의 Work·Codex 한도, 피클, 뮤즈 AI 네 계정의 주간 사용량과 진행 중인 업무를 보여주는 한국어 개인 대시보드입니다. 각 계정의 별칭과 직접 기록한 사용량, 업무, 동기화한 사용량은 로그인 계정별로 저장됩니다.
 
+## 클라우드 자동 수집
+
+Windows PC를 끈 상태에서도 [Linux 서버 수집기](cloud/README.md)로 GPT와 연결된 뮤즈AI 계정을 약 5분마다 갱신할 수 있습니다. 수집기는 측정값을 기존 대시보드에 전송합니다.
+
 ## 연결
 
 - GPT — [Codex App Server](https://developers.openai.com/codex/app-server) 또는 CodexBar 사용량 파일을 사용합니다.
